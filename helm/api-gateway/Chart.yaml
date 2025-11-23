@@ -1,0 +1,23 @@
+apiVersion: v2
+name: api-gateway
+description: Production-ready API Gateway for SynthoraAI Content Curator
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - api-gateway
+  - microservices
+  - synthoraai
+  - proxy
+home: https://github.com/SynthoraAI/API-Gateway-Service
+sources:
+  - https://github.com/SynthoraAI/API-Gateway-Service
+maintainers:
+  - name: SynthoraAI Team
+    email: hoangson091104@gmail.com
+icon: https://synthoraai.vercel.app/logo.png
+dependencies:
+  - name: redis
+    version: "~18.0.0"
+    repository: https://charts.bitnami.com/bitnami
+    condition: redis.enabled

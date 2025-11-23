@@ -1,0 +1,123 @@
+config:
+  target: "http://localhost:8080"
+  phases:
+    # Warm-up phase
+    - duration: 60
+      arrivalRate: 5
+      name: "Warm up"
+
+    # Ramp up phase
+    - duration: 120
+      arrivalRate: 5
+      rampTo: 50
+      name: "Ramp up load"
+
+    # Sustained load phase
+    - duration: 300
+      arrivalRate: 50
+      name: "Sustained load"
+
+    # Spike test
+    - duration: 60
+      arrivalRate: 200
+      name: "Spike test"
+
+    # Cool down
+    - duration: 60
+      arrivalRate: 10
+      name: "Cool down"
+
+  processor: "./artillery-processor.js"
+
+  # Performance thresholds
+  ensure:
+    maxErrorRate: 1 # Max 1% error rate
+    p95: 500 # 95th percentile response time should be under 500ms
+    p99: 1000 # 99th percentile response time should be under 1000ms
+
+  # Plugins
+  plugins:
+    expect: {}
+    metrics-by-endpoint:
+      stripQueryString: true
+
+  # Variables
+  variables:
+    articleId:
+      - "1"
+      - "2"
+      - "3"
+      - "4"
+      - "5"
+
+scenarios:
+  - name: "Health Check"
+    weight: 10
+    flow:
+      - get:
+          url: "/health"
+          expect:
+            - statusCode: 200
+            - contentType: json
+            - hasProperty: status
+
+  - name: "List Articles"
+    weight: 40
+    flow:
+      - get:
+          url: "/api/v1/articles?page=1&limit=20"
+          expect:
+            - statusCode: 200
+            - contentType: json
+
+  - name: "Get Article Details"
+    weight: 30
+    flow:
+      - get:
+          url: "/api/v1/articles/{{ articleId }}"
+          expect:
+            - statusCode:
+                - 200
+                - 404
+
+  - name: "API Documentation"
+    weight: 5
+    flow:
+      - get:
+          url: "/api-docs"
+          expect:
+            - statusCode: 200
+
+  - name: "Metrics Endpoint"
+    weight: 5
+    flow:
+      - get:
+          url: "/metrics"
+          expect:
+            - statusCode:
+                - 200
+                - 401
+
+  - name: "Complex Scenario"
+    weight: 10
+    flow:
+      # Get articles list
+      - get:
+          url: "/api/v1/articles?page=1&limit=10"
+          capture:
+            - json: "$.data[0].id"
+              as: "firstArticleId"
+
+      # Get first article details
+      - get:
+          url: "/api/v1/articles/{{ firstArticleId }}"
+          expect:
+            - statusCode: 200
+
+      # Get related articles
+      - get:
+          url: "/api/v1/articles/{{ firstArticleId }}/related"
+          expect:
+            - statusCode:
+                - 200
+                - 404

@@ -1,0 +1,64 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: synthoraai
+
+# Common labels
+commonLabels:
+  app.kubernetes.io/name: api-gateway
+  app.kubernetes.io/part-of: synthoraai
+  app.kubernetes.io/managed-by: kustomize
+
+# Common annotations
+commonAnnotations:
+  documentation: "https://github.com/SynthoraAI/API-Gateway-Service"
+  contact: "hoangson091104@gmail.com"
+
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - secret.yaml
+  - serviceaccount.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml
+  - hpa.yaml
+  - pdb.yaml
+  - networkpolicy.yaml
+  - servicemonitor.yaml
+  - redis.yaml
+
+# Images
+images:
+  - name: synthoraai/api-gateway
+    newTag: latest
+
+# ConfigMap generator (alternative to configmap.yaml)
+# configMapGenerator:
+#   - name: api-gateway-config
+#     envs:
+#       - .env.production
+
+# Secret generator (alternative to secret.yaml)
+# secretGenerator:
+#   - name: api-gateway-secret
+#     envs:
+#       - .env.secrets
+
+# Patches for different environments
+patchesStrategicMerge:
+  - |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: api-gateway
+    spec:
+      template:
+        metadata:
+          annotations:
+            deployed-at: "will-be-replaced-by-ci-cd"
+
+# Replicas (can be overridden per environment)
+replicas:
+  - name: api-gateway
+    count: 3

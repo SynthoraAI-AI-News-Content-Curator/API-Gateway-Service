@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-gateway-config
+  namespace: synthoraai
+  labels:
+    app: api-gateway
+    component: config
+data:
+  NODE_ENV: "production"
+  PORT: "8080"
+  HOST: "0.0.0.0"
+
+  # Service URLs
+  BACKEND_URL: "https://ai-content-curator-backend.vercel.app"
+  CRAWLER_URL: "https://ai-content-curator-crawler.vercel.app"
+  NEWSLETTER_URL: "https://ai-content-curator-newsletters.vercel.app"
+  FRONTEND_URL: "https://synthoraai.vercel.app"
+
+  # Redis Configuration
+  REDIS_HOST: "redis-service"
+  REDIS_PORT: "6379"
+  REDIS_DB: "0"
+
+  # Rate Limiting
+  RATE_LIMIT_WINDOW_MS: "900000"
+  RATE_LIMIT_MAX_REQUESTS: "100"
+
+  # Logging
+  LOG_LEVEL: "info"
+
+  # Cache Configuration
+  CACHE_TTL: "300"
+  CACHE_ENABLED: "true"
+
+  # Health Check
+  HEALTH_CHECK_INTERVAL: "30000"
+
+  # Monitoring
+  ENABLE_METRICS: "true"
+
+  # OpenTelemetry
+  OTEL_ENABLED: "true"
+  OTEL_ENDPOINT: "http://jaeger-collector:4318/v1/traces"
+
+  # JWT
+  JWT_EXPIRES_IN: "24h"
+
+  # CORS
+  ALLOWED_ORIGINS: "https://synthoraai.vercel.app,https://www.synthoraai.com"
