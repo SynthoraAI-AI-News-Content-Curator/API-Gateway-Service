@@ -2,17 +2,12 @@
 
 <div align="center">
 
-![SynthoraAI Logo](https://synthoraai.vercel.app/logo.png)
-
 **Production-Ready API Gateway for SynthoraAI Content Curator**
 
-[![CI/CD](https://github.com/SynthoraAI/API-Gateway-Service/workflows/CI-CD%20Pipeline/badge.svg)](https://github.com/SynthoraAI/API-Gateway-Service/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Node.js Version](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue)](https://www.typescriptlang.org/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker)](https://www.docker.com/)
-
-[Features](#features) • [Quick Start](#quick-start) • [Documentation](#documentation) • [Architecture](#architecture) • [API Docs](#api-documentation)
 
 </div>
 
